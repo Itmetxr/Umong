@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Umong</title>
+
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database-compat.js"></script>
+</head>
+<body>
+  <h1>Umong</h1>
+
+  <h2>Distance: <span id="distance">--</span> cm</h2>
+  <h2>Servo: <span id="servo">--</span></h2>
+
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyCjx_YksAUm90JXCrjxG16NKh1zVOgGanM",
+      databaseURL: "https://umong-8b346-default-rtdb.asia-southeast1.firebasedatabase.app/"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+
+    db.ref("sensor/distance").on("value", snap => {
+      const val = snap.val();
+      document.getElementById("distance").innerText =
+        val !== null ? val : "--";
+    });
+
+    db.ref("sensor/lidOpen").on("value", snap => {
+      const val = snap.val();
+      document.getElementById("servo").innerText =
+        val ? "OPEN" : "CLOSE";
+    });
+  </script>
+</body>
+</html>
